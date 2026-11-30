@@ -3,6 +3,10 @@
 // the menu. Both pages use this component, so every item has the same fields on
 // both: a field shown on only one page would be blank on the other once the list
 // has been edited.
+//
+// Each item has its own side padding, wide enough for the CMS's delete button and
+// drag handle in its top corners, so they sit beside the name and price instead of
+// over them. Wherever the list goes, pull it out by that padding to line it up.
 const items = [
     {
         name: "Maple Cardamom Latte",
@@ -23,9 +27,9 @@ const items = [
 ---
 
 <div data-scms-group="seasonal">
-    <div class="space-y-5" data-scms-template="seasonal-items">
+    <div data-scms-template="seasonal-items">
         {items.map((item) => (
-            <div>
+            <div class="px-8 py-2.5">
                 <div class="flex items-baseline gap-2">
                     <h3 class="font-serif text-xl font-medium" data-scms-text="name">
                         {item.name}
